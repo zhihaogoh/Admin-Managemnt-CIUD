@@ -1,17 +1,10 @@
 import PropTypes from "prop-types";
 import Datepicker from "../Datepicker/datepicker";
 import { Button } from "antd";
-import { useNavigate } from "react-router";
 
 export default function Subtitle({ detail, button, datePicker }) {
-  const navigate = useNavigate();
   const handleButtonClick = (item) => {
-
-    if (item.onClick) {
-      item.onClick();
-    } else if (item.link) {
-      navigate(item.link);
-    }
+    item.onClick();
   };
   return (
     <div className="subtitle my-3">
