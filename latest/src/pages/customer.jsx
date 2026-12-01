@@ -13,9 +13,10 @@ import CardReport from "../components/card/card_report";
 import Fliter from "../components/fliter/fliter";
 import ListingCustomer from "../components/customer/listing_customer";
 import { users } from "../data/data";
+import { useNavigate } from "react-router";
 
 export default function Customer() {
-  
+  const navigate = useNavigate();
   return (
     <>
       <BreadCrumb
@@ -33,8 +34,12 @@ export default function Customer() {
             icon: DownloadOutlined,
           },
           {
-            name: "+ Add Customer / User",
+            name: "Add Customer / User",
             icon: FileAddFilled,
+            link: "/customer_profile",
+            onClick: () => {
+              navigate("/customer_profile");
+            }
           },
         ]}
       />

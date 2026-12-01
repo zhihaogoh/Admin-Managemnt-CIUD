@@ -7,10 +7,12 @@ import {
 } from "@ant-design/icons";
 import { Layout, Menu } from "antd";
 import PropTypes from "prop-types";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 const { Sider } = Layout;
 export default function Sidebar({ collapsed }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const selectedKey = location.pathname === "/" ? "/" : location.pathname.slice(1);
   const items = [
     {
       key: "/",
@@ -56,7 +58,7 @@ export default function Sidebar({ collapsed }) {
         <Menu
           theme="dark"
           mode="inline"
-          defaultSelectedKeys={["/"]}
+          SelectedKeys={[selectedKey]}
           items={items}
           onClick={({ key }) => navigate(key)}
         />
