@@ -5,6 +5,8 @@ export default function FormGroupInput({ form }) {
     return (
         <>
             {form.map((item, index) => {
+                const isPhoneNumber = item.name.toLowerCase().includes("phone");
+                const isDate = item.name.toLowerCase().includes("date");
                 return (
                     <div key={index}>
                         <label htmlFor={item.name} className="form-label">
@@ -13,10 +15,12 @@ export default function FormGroupInput({ form }) {
                         {
                             item.input === true ? (
                                 <Input
+
                                     label={item.label}
                                     name={item.name}
                                     placeholder={item.placeholder}
                                     value={item.value}
+                                    type={isPhoneNumber ? "number" : isDate ? "date" : "text"}
                                     onChange={item.onChange}
                                 />
                             ) : (
@@ -34,6 +38,18 @@ export default function FormGroupInput({ form }) {
                                 />
                             ) : (
                                 ""
+                            )
+                        }
+                        {
+                            item.textarea === true && (
+                                <textarea
+                                    label={item.label}
+                                    name={item.name}
+                                    className="form-control"
+                                    placeholder={item.placeholder}
+                                    value={item.value}
+                                    onChange={item.onChange}
+                                />
                             )
                         }
                     </div>
@@ -56,7 +72,8 @@ FormGroupInput.propTypes = {
             option: PropTypes.arrayOf(PropTypes.shape({
                 label: PropTypes.string.isRequired,
                 value: PropTypes.string.isRequired
-            }))
+            })),
+            textarea: PropTypes.bool
         })
     )
 

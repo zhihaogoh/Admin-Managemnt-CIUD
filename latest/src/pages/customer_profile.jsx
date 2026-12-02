@@ -3,7 +3,7 @@ import BreadCrumb from "../components/Breadcrumb/breadcrumb";
 import Subtitle from "../components/subtitle/sub_title";
 import Title from "../components/title/title";
 import FormGroup from "../components/form_group/form_group";
-
+import { FaMapLocationDot } from "react-icons/fa6";
 export default function CustomerProfile() {
     return (
         <>
@@ -19,6 +19,7 @@ export default function CustomerProfile() {
                         icon: DisconnectOutlined,
                     },
                     {
+                        type: "submit",
                         name: "Save & Create customer",
                         icon: SaveFilled,
                     },
@@ -26,8 +27,8 @@ export default function CustomerProfile() {
             />
             <FormGroup
                 icon={<InfoCircleFilled />}
-                title={"Customer Profile"}
-                subtitle={"Configure personal identification, billing tier, contact addresses, credit limits, and system access permissions."}
+                title={"Addresses & Logistics Routing"}
+                subtitle={"Default fulfillment points and billing dispatch destinations"}
                 formCol2={[
                     {
                         label: "First Name",
@@ -49,35 +50,87 @@ export default function CustomerProfile() {
                         name: "phoneNumber",
                         input: true
                     },
-                ]}
-                formCol3={[
                     {
-                        label: "Billing Tier",
-                        name: "billingTier",
-                        select: true,
-                        option: [
-                            { label: "Tier 1", value: "tier1" },
-                            { label: "Tier 2", value: "tier2" },
-                            { label: "Tier 3", value: "tier3" },
-                        ]
-                    },
-                    {
-                        label: "Credit Limit",
-                        name: "creditLimit",
+                        label: "Company (Optional)",
+                        name: "company",
                         input: true
                     },
                     {
-                        label: "System Access",
-                        name: "systemAccess",
+                        label: "Tax Id (Optional)",
+                        name: "taxId",
+                        input: true
+                    },
+                    {
+                        label: "Gender",
+                        name: "gender",
                         select: true,
                         option: [
-                            { label: "Admin", value: "admin" },
-                            { label: "User", value: "user" },
-                            { label: "Guest", value: "guest" },
+                            { label: "Male", value: "male" },
+                            { label: "Female", value: "female" },
+                            { label: "Other", value: "other" },
                         ]
                     },
+                    {
+                        label: "date of birth",
+                        name: "date_of_birth",
+                        input: true
+                    }
                 ]}
+            />
+            <FormGroup
 
+                icon={<FaMapLocationDot />}
+                title={"Customer Profile"}
+                subtitle={"Configure personal identification, billing tier, contact addresses, credit limits, and system access permissions."}
+                formCol2={[
+                    {
+                        label: "Address 1",
+                        name: "address1",
+                        input: true
+                    },
+                    {
+                        label: "Address 2",
+                        name: "address2",
+                        input: true
+                    },
+                    {
+                        label: "City",
+                        name: "city",
+                        input: true
+                    },
+                    {
+                        label: "State",
+                        name: "state",
+                        input: true
+                    },
+                    {
+                        label: "Zip Code",
+                        name: "zipCode",
+                        input: true
+                    },
+                    {
+                        label: "Country",
+                        name: "country",
+                        input: true
+                    },
+                    {
+                        label: "Recipient name",
+                        name: "recipient_name",
+                        input: true
+                    },
+                    {
+                        label: "Recipient phone number",
+                        name: "recipient_phone_number",
+                        input: true
+                    }
+                ]}
+                formCol1={[
+                    {
+                        label: "Remarks",
+                        name: "remarks",
+                        textarea: true
+                    }
+                ]}
             />
         </>
     )

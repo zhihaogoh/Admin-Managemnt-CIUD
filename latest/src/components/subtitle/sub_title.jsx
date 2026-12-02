@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import Datepicker from "../Datepicker/datepicker";
 import { Button } from "antd";
 
-export default function Subtitle({ detail, button, datePicker }) {
+export default function Subtitle({ type, detail, button, datePicker }) {
   const handleButtonClick = (item) => {
     item.onClick();
   };
@@ -15,7 +15,7 @@ export default function Subtitle({ detail, button, datePicker }) {
         {button.map((item, index) => {
           const Icon = item.icon; //设置icon 的data
           return (
-            <Button key={index} icon={<Icon />} onClick={() => handleButtonClick(item)}>
+            <Button type={type} key={index} icon={<Icon />} onClick={() => handleButtonClick(item)}>
               {item.name}
             </Button>
           );
@@ -41,6 +41,7 @@ export default function Subtitle({ detail, button, datePicker }) {
 }
 
 Subtitle.propTypes = {
+  type: PropTypes.string.isRequired,
   detail: PropTypes.string.isRequired,
   button: PropTypes.arrayOf(
     PropTypes.shape({
