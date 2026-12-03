@@ -14,8 +14,10 @@ import CardReport from "../components/card/card_report";
 import Fliter from "../components/fliter/fliter";
 import { product } from "../data/data";
 import ListingProduct from "../components/product/listing_product";
+import { useNavigate } from "react-router";
 
 export default function Product() {
+  const navigate = useNavigate();
   return (
     <>
       <BreadCrumb
@@ -42,6 +44,10 @@ export default function Product() {
           {
             name: "Add Product",
             icon: FileAddFilled,
+            link: "/new_product",
+            onClick: () => {
+              navigate("/new_product");
+            }
           },
         ]}
       />
@@ -81,53 +87,53 @@ export default function Product() {
               </>
             ),
             icon: ShoppingCartOutlined,
-            status : true,
+            status: true,
             report_detail: "Replenishment ETA",
             report_detail_data: "Tomorrow 08:00",
           },
         ]}
       />
-      <Fliter 
-        placeholder = "Search by product name, SKU, barcode, supplier..."
-        categories = {[
-            {
-              value: 0,
-              label: "All Categories",
-            },
-            {
-              value: 1,
-              label: "Fiction",
-            },
-            {
-              value: 2,
-              label: "Non Fiction",
-            },
-            {
-              value: 3,
-              label: "History",
-            },
-          ]}
-          status = {[
-            {
-              value: 0,
-              label: "All Status",
-            },
-            {
-              value: 1,
-              label: "Packing",
-            },
-            {
-              value: 2,
-              label: "Deliver",
-            },
-            {
-              value: 3,
-              label: "Recliver",
-            },
-          ]}
-      
+      <Fliter
+        placeholder="Search by product name, SKU, barcode, supplier..."
+        categories={[
+          {
+            value: 0,
+            label: "All Categories",
+          },
+          {
+            value: 1,
+            label: "Fiction",
+          },
+          {
+            value: 2,
+            label: "Non Fiction",
+          },
+          {
+            value: 3,
+            label: "History",
+          },
+        ]}
+        status={[
+          {
+            value: 0,
+            label: "All Status",
+          },
+          {
+            value: 1,
+            label: "Packing",
+          },
+          {
+            value: 2,
+            label: "Deliver",
+          },
+          {
+            value: 3,
+            label: "Recliver",
+          },
+        ]}
+
       />
-      <ListingProduct  product = {product}/>
+      <ListingProduct product={product} />
     </>
   );
 }

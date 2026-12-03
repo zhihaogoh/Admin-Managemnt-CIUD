@@ -25,7 +25,7 @@ export default function Sidebar({ collapsed }) {
       label: "Product",
     },
     {
-      key: "order",
+      key: "order_record",
       icon: <OrderedListOutlined />,
       label: "Order",
     },
