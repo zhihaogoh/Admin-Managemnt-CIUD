@@ -1,4 +1,4 @@
-import { DownOutlined, SettingOutlined } from "@ant-design/icons";
+import { AccountBookFilled, DownOutlined, LogoutOutlined, SettingOutlined } from "@ant-design/icons";
 import { Dropdown, Space } from "antd";
 import PropTypes from "prop-types";
 
@@ -14,18 +14,17 @@ const items = [
   {
     key: "2",
     label: "Profile",
-    extra: "⌘P",
+    icon: <AccountBookFilled />,
   },
   {
     key: "3",
-    label: "Billing",
-    extra: "⌘B",
-  },
-  {
-    key: "4",
     label: "Settings",
     icon: <SettingOutlined />,
-    extra: "⌘S",
+  },
+    {
+    key: "4",
+    label: "Logout",
+    icon: <LogoutOutlined />,
   },
 ];
 export default function DropDown({ account, position, img }) {
