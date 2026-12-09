@@ -1,4 +1,4 @@
-import { DisconnectOutlined, SaveFilled } from "@ant-design/icons";
+import { DisconnectOutlined, SaveFilled, WarningFilled } from "@ant-design/icons";
 import BreadCrumb from "../components/Breadcrumb/breadcrumb";
 import Subtitle from "../components/subtitle/sub_title";
 import Title from "../components/title/title";
@@ -30,8 +30,7 @@ export default function NewProduct() {
                 ]}
             />
             <FormGroup
-                title={"Step 1"}
-                subtitle={"Product Information & Category Assignment"}
+                title={"Step 1 : Product Information & Category Assignment"}
                 formCol1={[
                     {
                         label: "Product Name",
@@ -39,7 +38,7 @@ export default function NewProduct() {
                         input: true
                     },
                     {
-                        label: "category",
+                        label: "Category",
                         name: "category",
                         select: true,
                         option: [
@@ -61,20 +60,18 @@ export default function NewProduct() {
                 ]}
             />
             <FormGroup
-                title={"Step 2"}
-                subtitle={"upload product images and set pricing & inventory"}
+                title={"Step 2 : Upload Product Images & Media"}
                 formCol1={[
                     {
-                        label: "Product Images",
+                        label: "Please Upload product images",
                         name: "productImages",
                         upload: true
                     }
                 ]}
             />
             <FormGroup
-                title={"Step 3"}
-                subtitle={"Set pricing & inventory"}
-                formCol2={[
+                title={"Step 3 : Set Pricing & discount"}
+                formCol3={[
                     {
                         label: "Price",
                         name: "price",
@@ -84,10 +81,50 @@ export default function NewProduct() {
                         label: "discount",
                         name: "discount",
                         input: true
+                    },
+                    {
+                        label: "total price",
+                        name: "totalPrice",
+                        input: true
                     }
                 ]}
-                
+                CardIcon={<WarningFilled />}
+                noties={"SST is 6% mandatory for all products sold in Malaysia. the SST is included in the product price."}
             />
+            <FormGroup
+                title={"Step 4 : Set Inventory & Stock"}
+                formCol2={[
+                    {
+                        label: "SKU",
+
+                        name: "sku",
+                        input: true
+                    },
+                    {
+                        label: "Stock Quantity",
+                        name: "stockQuantity",
+                        input: true
+                    },
+                ]}
+                formCol1={[
+                    {
+                        label: "Warehouse Location",
+                        name: "warehouseLocation",
+                        input: true
+                    },
+                ]}
+            />
+            <FormGroup
+                title={"Step 5 : Set status & visibility"}
+                formCol1={[
+                    {
+                        label: "Active stock product",
+                        name: "status",
+                        switch: true
+                    },
+                ]}
+                    />
+            
 
         </>
     );

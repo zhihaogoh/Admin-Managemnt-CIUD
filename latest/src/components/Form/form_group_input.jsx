@@ -1,4 +1,4 @@
-import { Input, Select } from "antd";
+import { Checkbox, Input, Select } from "antd";
 import PropTypes from "prop-types";
 import { PlusOutlined } from '@ant-design/icons';
 import { Image, Upload } from 'antd';
@@ -40,9 +40,11 @@ export default function FormGroupInput({ form }) {
                 const isDate = item.name.toLowerCase().includes("date");
                 return (
                     <div key={index}>
-                        <label htmlFor={item.name} className="form-label">
-                            {item.label}
-                        </label>
+                        {item.switch !== true && (
+                            <label htmlFor={item.name} className="form-label">
+                                {item.label}
+                            </label>
+                        )}
                         {
                             item.input === true ? (
                                 <Input
@@ -109,6 +111,16 @@ export default function FormGroupInput({ form }) {
                                 </>
                             )
                         }
+                        {
+                            item.switch === true && (
+                                <Checkbox
+                                    name={item.name}
+                                    type="checkbox"
+                                >
+                                    {item.label}
+                                </Checkbox>
+                            )
+                        }
                     </div>
                 )
             })}
@@ -130,7 +142,8 @@ FormGroupInput.propTypes = {
                 label: PropTypes.string.isRequired,
                 value: PropTypes.string.isRequired
             })),
-            textarea: PropTypes.bool
+            textarea: PropTypes.bool,
+            switch: PropTypes.bool,
         })
     )
 

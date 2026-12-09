@@ -316,15 +316,49 @@ body {
   }
 }
 
-.stock{
+.stock {
   border-radius: 7px;
   font-size: 1rem;
-      line-height: 1;
-    font-weight: 500;
+  line-height: 1;
+  font-weight: 500;
 }
 
-.form-group{
-  .icon{
+.form-group {
+  .icon {
     font-size: 1.5rem;
+  }
+}
+
+// tax notification
+.tax_notification {
+ .ant-card-body {
+    padding: 0.5rem 1rem;
+  }
+  border-radius: 5px;
+  background-color: #fff3cd; // Light yellow background
+  border: 1px solid #ffeeba; // Yellow border
+  .tax_notification_content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+  .icon {
+    font-size: 2rem;
+    color: #856404; // Dark yellow icon color
+  }
+  span {
+    color: #856404; // Dark yellow text color
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 400;
+    margin: 0;
+  }
+  h3 {
+    color: #856404; // Dark yellow heading color
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: bold;
+    margin: 0;
   }
 }
