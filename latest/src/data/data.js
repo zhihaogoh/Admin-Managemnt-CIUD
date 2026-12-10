@@ -397,3 +397,150 @@ export const addresses = [
         "status": true
     }
 ]
+
+export const orders = [
+    {
+        "id": 2,
+        "order_number": "PO002",
+        "user_id": 2,
+        "status": "pending",
+        "currency": "MYR",
+        "subtotal": "119.80",
+        "discount_total": "0.00",
+        "shipping_total": "5.00",
+        "tax_total": "0.30",
+        "grand_total": "125.10",
+        "placed_at": "2026-11-15",
+        "tracking_no" : "1234567890",
+        "order_items": [
+            {
+                "id": 2,
+                "order_id": 2,
+                "book_id": 1,
+                "quantity": 2,
+                "title_book": "Atomic Habits",
+                "SKU": "9780735211292",
+                "price_per_unit": "59.90",
+                "discount_amount": "0.00",
+                "tax_amount": "0.30",
+                "subtotal": "120.10"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "order_number": "PO003",
+        "user_id": 2,
+        "status": "cancelled",
+        "currency": "MYR",
+        "subtotal": "59.90",
+        "discount_total": "0.00",
+        "shipping_total": "5.00",
+        "tax_total": "0.30",
+        "grand_total": "65.20",
+        "tracking_no" : "1234567890",
+
+        "placed_at": "2026-11-15",
+        "order_items": [
+            {
+                "id": 3,
+                "order_id": 3,
+                "book_id": 1,
+                "quantity": 1,
+                "title_book": "Atomic Habits",
+                "SKU": "9780735211292",
+                "price_per_unit": "59.90",
+                "discount_amount": "0.00",
+                "tax_amount": "0.30",
+                "subtotal": "60.20"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "order_number": "PO004",
+        "user_id": 2,
+        "status": "pending",
+        "currency": "MYR",
+        "subtotal": "69.90",
+        "discount_total": "34.95",
+        "shipping_total": "5.00",
+        "tax_total": "0.30",
+        "grand_total": "40.25",
+        "tracking_no" : "1234567890",
+
+        "placed_at": "2026-11-15",
+        "order_items": [
+            {
+                "id": 4,
+                "order_id": 4,
+                "book_id": 4,
+                "quantity": 1,
+                "title_book": "The 7 Habits of Highly Effective People",
+                "SKU": "9780743269513",
+                "price_per_unit": "69.90",
+                "discount_amount": "34.95",
+                "tax_amount": "0.30",
+                "subtotal": "35.25"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "order_number": "PO005",
+        "user_id": 2,
+        "status": "cancelled",
+        "currency": "MYR",
+        "subtotal": "59.90",
+        "discount_total": "0.00",
+        "shipping_total": "5.00",
+        "tax_total": "0.30",
+        "grand_total": "65.20",
+        "tracking_no" : "1234567890",
+
+        "placed_at": "2026-11-15",
+        "order_items": [
+            {
+                "id": 5,
+                "order_id": 5,
+                "book_id": 1,
+                "quantity": 1,
+                "title_book": "Atomic Habits",
+                "SKU": "9780735211292",
+                "price_per_unit": "59.90",
+                "discount_amount": "0.00",
+                "tax_amount": "0.30",
+                "subtotal": "60.20"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "order_number": "PO006",
+        "user_id": 6,
+        "status": "delivered",
+        "currency": "MYR",
+        "subtotal": "59.90",
+        "discount_total": "0.00",
+        "shipping_total": "5.00",
+        "tax_total": "0.30",
+        "grand_total": "65.20",
+        "tracking_no" : "1234567890",
+
+        "placed_at": "2026-11-16",
+        "order_items": [
+            {
+                "id": 6,
+                "order_id": 6,
+                "book_id": 1,
+                "quantity": 1,
+                "title_book": "Atomic Habits",
+                "SKU": "9780735211292",
+                "price_per_unit": "59.90",
+                "discount_amount": "0.00",
+                "tax_amount": "0.30",
+                "subtotal": "60.20"
+            }
+        ]
+    }
+]
