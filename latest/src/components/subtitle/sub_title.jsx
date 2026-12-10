@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import Datepicker from "../Datepicker/datepicker";
 import { Button } from "antd";
 
-export default function Subtitle({ type, detail, button, datePicker }) {
+export default function Subtitle({ type, detail, button, datePicker, status }) {
   const handleButtonClick = (item) => {
     item.onClick();
   };
@@ -10,32 +10,48 @@ export default function Subtitle({ type, detail, button, datePicker }) {
     <div className="subtitle my-3">
       <p>{detail}</p>
       {/* display only laptop 15' */}
-      <div className="d-none d-xl-flex gap-3">
-        {datePicker === true ? <Datepicker /> : ""}
-        {button.map((item, index) => {
-          const Icon = item.icon; //设置icon 的data
-          return (
-            <Button type={type} key={index} icon={<Icon />} onClick={() => handleButtonClick(item)}>
-              {item.name}
-            </Button>
-          );
-        })}
-      </div>
-      {/* display only pad, laptop 14' */}
-      <div className="d-flex d-xl-none flex-column">
-        {datePicker === true ? <Datepicker /> : ""}
+      {status === true ? (
+        <>
+          <div className="d-none d-xl-flex gap-3">
+            {datePicker === true ? <Datepicker /> : ""}
 
-        <div className="mt-2 d-flex d-xl-none justify-content-start gap-3">
-          {button.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <Button key={index} icon={<Icon />} onClick={() => handleButtonClick(item)} >
-                {item.name}
-              </Button>
-            );
-          })}
-        </div>
-      </div>
+            {button.map((item, index) => {
+              const Icon = item.icon; //设置icon 的data
+              return (
+                <Button
+                  type={type}
+                  key={index}
+                  icon={<Icon />}
+                  onClick={() => handleButtonClick(item)}
+                >
+                  {item.name}
+                </Button>
+              );
+            })}
+          </div>
+
+          <div className="d-flex d-xl-none flex-column">
+            {datePicker === true ? <Datepicker /> : ""}
+
+            <div className="mt-2 d-flex d-xl-none justify-content-start gap-3">
+              {button.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <Button
+                    key={index}
+                    icon={<Icon />}
+                    onClick={() => handleButtonClick(item)}
+                  >
+                    {item.name}
+                  </Button>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      ) : (
+        ""
+      )}
     </div>
   );
 }
@@ -51,5 +67,6 @@ Subtitle.propTypes = {
       onClick: PropTypes.func,
     }),
   ),
+  status : PropTypes.bool.isRequired,
   datePicker: PropTypes.bool.isRequired,
 };

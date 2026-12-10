@@ -6,6 +6,7 @@ import Customer from "./pages/customer";
 import CustomerProfile from "./pages/customer_profile";
 import NewProduct from "./pages/new_product";
 import OrderRecord from "./pages/order_record";
+import Profile from "./pages/profile";
 
 function App() {
   const router = createBrowserRouter([
@@ -36,6 +37,10 @@ function App() {
         {
           path: "/order_record",
           element: <OrderRecord />
+        },
+        {
+          path: "/profile",
+          element : <Profile />
         }
       ],
     },

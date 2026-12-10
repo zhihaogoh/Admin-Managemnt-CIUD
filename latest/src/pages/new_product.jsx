@@ -14,6 +14,7 @@ export default function NewProduct() {
             ]} />
             <Title title={"New Product & Stock Entry"} />
             <Subtitle
+                status ={true}
                 detail={
                     "Create catalog items, configure SKU variants, set warehouse inventory allocation, and define pricing rules."
                 }

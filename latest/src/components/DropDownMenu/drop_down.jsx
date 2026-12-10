@@ -13,7 +13,7 @@ const items = [
   },
   {
     key: "2",
-    label: "Profile",
+    label: <a href="/profile">Profile</a>,
     icon: <AccountBookFilled />,
   },
   {
@@ -36,7 +36,7 @@ export default function DropDown({ account, position, img }) {
         <span>{position}</span>
       </div>
       <Dropdown menu={{ items }}>
-        <a onClick={(e) => e.preventDefault()}>
+        <a href={items.link} onClick={(e) => e.preventDefault()}>
           <Space>
             <DownOutlined />
           </Space>

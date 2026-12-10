@@ -20,6 +20,7 @@ export default function Dashboard() {
       <BreadCrumb items={[{ name: "Dashboard", path: "/" }]} />
       <Title title={"Operational Dashboard & Business Overview"} />
       <Subtitle
+        status = {true}
         detail={
           "Real-time telemetry, core business metrics, fulfillment health, and recent warehouse activities."
         }

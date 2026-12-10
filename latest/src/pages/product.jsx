@@ -28,6 +28,7 @@ export default function Product() {
       />
       <Title title={"Products & Inventory"} />
       <Subtitle
+      status ={true}
         detail={
           "Monitor real-time warehouse stock, SKU variants, reorder thresholds, and pricing across sales channels."
         }

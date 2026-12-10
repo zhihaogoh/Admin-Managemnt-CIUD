@@ -24,6 +24,7 @@ export default function Customer() {
       />
       <Title title={"Customer"} />
       <Subtitle
+      status ={true}
         detail={
           "Manage registered buyers, enterprise wholesale accounts, customer segments, and staff administrative roles."
         }
