@@ -18,7 +18,7 @@ const items = [
   },
   {
     key: "3",
-    label: "Settings",
+    label: <a href="/change_password">Change Password</a>,
     icon: <SettingOutlined />,
   },
     {
