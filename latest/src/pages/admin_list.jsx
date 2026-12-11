@@ -18,7 +18,7 @@ export default function AdminList() {
                 detail={
                     "Manage your personal administrator account details and contact information."
                 }
-                      datePicker={false}
+                datePicker={false}
                 button={[
                     {
                         name: "Export Admin List",
@@ -35,27 +35,27 @@ export default function AdminList() {
                 ]}
             />
             <Fliter
-                    placeholder="Search by customer name, email, company, phone, ID..."
-                    categories={[
-                      {
+                placeholder="Search by customer name, email, company, phone, ID..."
+                categories={[
+                    {
                         value: 0,
                         label: "Categories type",
-                      },
-                      {
+                    },
+                    {
                         value: 1,
-                        label: "Member",
-                      },
-                      {
+                        label: "Admin",
+                    },
+                    {
                         value: 2,
-                        label: "Non member",
-                      },
-                      {
+                        label: "Super admin",
+                    },
+                    {
                         value: 3,
-                        label: "Company",
-                      },
-                    ]}
-                  />
-                  <ListingCustomer customer={users} />
+                        label: "Admin Suppilier / Stock",
+                    },
+                ]}
+            />
+            <ListingCustomer customer={users} />
 
         </>
     )

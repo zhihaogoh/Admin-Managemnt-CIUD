@@ -9,6 +9,7 @@ import OrderRecord from "./pages/order_record";
 import Profile from "./pages/profile";
 import ChangePassword from "./pages/change_password";
 import AdminList from "./pages/admin_list";
+import AdminForm from "./pages/admin_form";
 
 function App() {
   const router = createBrowserRouter([
@@ -51,6 +52,10 @@ function App() {
         {
           path : "/admin",
           element : <AdminList />
+        },
+                {
+          path : "/admin_form",
+          element : <AdminForm />
         }
       ],
     },

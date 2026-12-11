@@ -34,7 +34,7 @@ export default function ChangePassword() {
                         name: "current_password",
                         password: true
                     },
-                      {
+                    {
                         label: "Sign out of all other active sessions after changing password",
                         name: "status",
                         switch: true
@@ -42,18 +42,17 @@ export default function ChangePassword() {
                 ]}
 
             />
-            <ButtonSubmit 
-        button={[
-          {
-            name: "Close",
-            icon: CloseCircleFilled
-          },
-          {
-            name: "Save",
-            icon: SaveFilled,
-          },
-        ]}
-                
+            <ButtonSubmit
+                button={[
+                    {
+                        name: "Close",
+                        icon: CloseCircleFilled
+                    },
+                    {
+                        name: "Save",
+                        icon: SaveFilled,
+                    },
+                ]}
             />
         </>
     )
