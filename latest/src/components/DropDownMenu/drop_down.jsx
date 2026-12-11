@@ -23,7 +23,7 @@ const items = [
   },
     {
     key: "4",
-    label: "Logout",
+    label: <a href="/login">Change Password</a>,
     icon: <LogoutOutlined />,
   },
 ];
