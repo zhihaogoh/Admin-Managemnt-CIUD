@@ -121,6 +121,16 @@ export default function FormGroupInput({ form }) {
                                 </Checkbox>
                             )
                         }
+                        {
+                            item.password === true && (
+                                <Input.Password
+                                    name={item.name}
+                                    placeholder={item.placeholder}
+                                    value={item.value}
+                                    onChange={item.onChange}
+                                />
+                            )
+                        }
                     </div>
                 )
             })}
@@ -144,6 +154,7 @@ FormGroupInput.propTypes = {
             })),
             textarea: PropTypes.bool,
             switch: PropTypes.bool,
+            password : PropTypes.bool
         })
     )
 

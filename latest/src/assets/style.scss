@@ -362,3 +362,11 @@ body {
     margin: 0;
   }
 }
+
+.submit_group{
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  gap: 1rem;
+  align-items: center;
+}
