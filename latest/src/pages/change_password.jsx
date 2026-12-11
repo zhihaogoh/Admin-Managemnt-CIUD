@@ -34,7 +34,13 @@ export default function ChangePassword() {
                         name: "current_password",
                         password: true
                     },
+                      {
+                        label: "Sign out of all other active sessions after changing password",
+                        name: "status",
+                        switch: true
+                    },
                 ]}
+
             />
             <ButtonSubmit 
         button={[
