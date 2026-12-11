@@ -8,6 +8,7 @@ import NewProduct from "./pages/new_product";
 import OrderRecord from "./pages/order_record";
 import Profile from "./pages/profile";
 import ChangePassword from "./pages/change_password";
+import AdminList from "./pages/admin_list";
 
 function App() {
   const router = createBrowserRouter([
@@ -46,6 +47,10 @@ function App() {
         {
           path: "/change_password",
           element : <ChangePassword />
+        },
+        {
+          path : "/admin",
+          element : <AdminList />
         }
       ],
     },

@@ -35,7 +35,7 @@ export default function Sidebar({ collapsed }) {
       label: "Customer",
     },
     {
-      key: "Admin",
+      key: "admin",
       icon: <UserAddOutlined />,
       label: "Employee",
     },

@@ -1,4 +1,4 @@
-import { EditFilled } from "@ant-design/icons";
+import { DeleteFilled, EditFilled } from "@ant-design/icons";
 import { Button, Card, Space } from "antd";
 import PropTypes from "prop-types";
 import TableListing from "../table_listnig/table_listing";
@@ -59,6 +59,9 @@ export default function ListingCustomer({ customer }) {
             <Space size="medium">
               <Button className="p-0 border-0">
                 <EditFilled />
+              </Button>
+              <Button className="p-0 border-0">
+                <DeleteFilled />
               </Button>
             </Space>
           ),
