@@ -11,6 +11,7 @@ import ChangePassword from "./pages/change_password";
 import AdminList from "./pages/admin_list";
 import AdminForm from "./pages/admin_form";
 import Login from "./pages/login";
+// import Login from "./pages/login";
 
 function App() {
   const router = createBrowserRouter([
@@ -44,26 +45,26 @@ function App() {
         },
         {
           path: "/profile",
-          element : <Profile />
+          element: <Profile />
         },
         {
           path: "/change_password",
-          element : <ChangePassword />
+          element: <ChangePassword />
         },
         {
-          path : "/admin",
-          element : <AdminList />
+          path: "/admin",
+          element: <AdminList />
         },
-                {
-          path : "/admin_form",
-          element : <AdminForm />
-        },
-        // {
-        //   path : "/login",
-        //   element : <Login />
-        // }
+        {
+          path: "/admin_form",
+          element: <AdminForm />
+        }
       ],
     },
+    {
+      path: "/login",
+      element: <Login />
+    }
   ]);
 
   return (

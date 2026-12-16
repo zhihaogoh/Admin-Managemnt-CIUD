@@ -1,51 +1,45 @@
-import { Form, Input, Checkbox, Button } from "antd";
+import { Card } from "antd";
+import FormGroup from "../components/form_group/form_group";
+import ButtonSubmit from "../components/button_group/button_submit";
+import { UserOutlined } from "@ant-design/icons";
 
-const onFinish = (values) => {
-    console.log('Success:', values);
-};
-
-const onFinishFailed = (errorInfo) => {
-    console.log('Failed:', errorInfo);
-};
 export default function Login() {
     return (
         <>
-            <Form
-                name="basic"
-                labelCol={{ span: 8 }}
-                wrapperCol={{ span: 16 }}
-                style={{ maxWidth: 600 }}
-                initialValues={{ remember: true }}
-                onFinish={onFinish}
-                onFinishFailed={onFinishFailed}
-                autoComplete="off"
-            >
-                <Form.Item
-                    label="Username"
-                    name="username"
-                    rules={[{ required: true, message: 'Please input your username!' }]}
-                >
-                    <Input />
-                </Form.Item>
+            <div className="container my-5">
+                <Card className="p-5">
+                    <div className="login_title">
+                        <h1>
+                            Sign in to your account
+                        </h1>
+                        <span>Enter your credentials to manage inventory, fulfill customer orders, and access business intelligence.</span>
+                    </div>
+                    <FormGroup
+                        formCol1={[
+                            {
+                                label: "Staff id",
+                                name: "staff_id",
+                                input: true
+                            },
+                            {
+                                label: "Password",
+                                name: "password",
+                                password: true
+                            },
 
-                <Form.Item
-                    label="Password"
-                    name="password"
-                    rules={[{ required: true, message: 'Please input your password!' }]}
-                >
-                    <Input.Password />
-                </Form.Item>
-
-                <Form.Item name="remember" valuePropName="checked" label={null}>
-                    <Checkbox>Remember me</Checkbox>
-                </Form.Item>
-
-                <Form.Item label={null}>
-                    <Button type="primary" htmlType="submit">
-                        Submit
-                    </Button>
-                </Form.Item>
-            </Form>
+                        ]}
+                    />
+                    <ButtonSubmit
+                        classLogin="login"
+                        button={[
+                            {
+                                name: "login",
+                                icon: UserOutlined
+                            }
+                        ]}
+                    />
+                </Card>
+            </div>
         </>
     )
 }
