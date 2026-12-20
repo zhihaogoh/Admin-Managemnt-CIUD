@@ -23,21 +23,34 @@ export default function Sidebar({ collapsed }) {
       key: "product",
       icon: <ProductFilled />,
       label: "Product",
+      children: [
+        { key: 'product', label: 'List product' },
+        { key: 'new_product', label: 'Add product' },
+      ],
     },
     {
       key: "order_record",
       icon: <OrderedListOutlined />,
       label: "Order",
+      
     },
     {
       key: "customer",
       icon: <UserOutlined />,
       label: "Customer",
+      children: [
+        { key: 'customer', label: 'List customer' },
+        { key: 'customer_profile', label: 'Add customer' },
+      ],
     },
     {
       key: "admin",
       icon: <UserAddOutlined />,
       label: "Employee",
+      children: [
+        { key: 'admin', label: 'List admin' },
+        { key: 'admin_form', label: 'Add admin' },
+      ],
     },
   ];
   return (
