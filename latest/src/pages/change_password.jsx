@@ -25,13 +25,13 @@ export default function ChangePassword() {
                         password: true
                     },
                     {
-                        label: "Current Password",
-                        name: "current_password",
+                        label: "New Password",
+                        name: "new_password",
                         password: true
                     },
                     {
-                        label: "Current Password",
-                        name: "current_password",
+                        label: "Confirm New Password",
+                        name: "confirm_password",
                         password: true
                     },
                     {
