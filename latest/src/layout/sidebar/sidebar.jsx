@@ -32,7 +32,6 @@ export default function Sidebar({ collapsed }) {
       key: "order_record",
       icon: <OrderedListOutlined />,
       label: "Order",
-      
     },
     {
       key: "customer",

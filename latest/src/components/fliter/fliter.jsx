@@ -13,7 +13,7 @@ export default function Fliter({ placeholder, categories, status }) {
         <FormInput input={true} placeholder={placeholder} value={keyword} onChange={(e) => setKeyword(e.target.value)} />
         <SelectList option={categories} />
         {status ? <SelectList option={status} /> : ""}
-        <Button icon={<RedoOutlined />}>Repeat</Button>
+        <Button icon={<RedoOutlined />}>Reset fliters</Button>
       </div>
     </>
   );

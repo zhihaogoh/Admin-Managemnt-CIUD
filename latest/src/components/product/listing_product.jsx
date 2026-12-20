@@ -1,8 +1,8 @@
-import { Button, Card, Flex, Progress, Space, Typography } from "antd";
+import { Button, Card, Flex, Progress, Space, Tooltip, Typography } from "antd";
 import PropTypes from "prop-types";
 import TableListing from "../table_listnig/table_listing";
 import RefIcon from "@ant-design/icons/es/icons/AccountBookOutlined";
-import { EditFilled } from "@ant-design/icons";
+import {  EditOutlined } from "@ant-design/icons";
 
 export default function ListingProduct({ product }) {
   return (
@@ -113,9 +113,13 @@ export default function ListingProduct({ product }) {
             key: "action",
             render: () => (
               <Space size="medium">
-                <Button className="p-0 border-0">
-                  <EditFilled />
-                </Button>
+                <Tooltip title="Edit Product">
+                  <Button
+                    type="text"
+                    icon={<EditOutlined />}
+                    aria-label="Edit product"
+                  />
+                </Tooltip>
               </Space>
             ),
           },
