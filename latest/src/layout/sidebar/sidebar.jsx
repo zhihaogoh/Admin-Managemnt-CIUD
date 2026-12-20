@@ -58,7 +58,7 @@ export default function Sidebar({ collapsed }) {
         <Menu
           theme="dark"
           mode="inline"
-          SelectedKeys={[selectedKey]}
+          selectedKeys={[selectedKey]}
           items={items}
           onClick={({ key }) => navigate(key)}
         />
