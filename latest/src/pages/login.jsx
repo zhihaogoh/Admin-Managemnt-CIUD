@@ -1,4 +1,4 @@
-import { Card } from "antd";
+import { Card, Form } from "antd";
 import FormGroup from "../components/form_group/form_group";
 import ButtonSubmit from "../components/button_group/button_submit";
 import { UserOutlined } from "@ant-design/icons";
@@ -14,30 +14,35 @@ export default function Login() {
                         </h1>
                         <span>Enter your credentials to manage inventory, fulfill customer orders, and access business intelligence.</span>
                     </div>
-                    <FormGroup
-                        formCol1={[
-                            {
-                                label: "Staff id",
-                                name: "staff_id",
-                                input: true
-                            },
-                            {
-                                label: "Password",
-                                name: "password",
-                                password: true
-                            },
+                    <Form>
+                        <FormGroup
+                            formCol1={[
+                                {
+                                    label: "Staff id",
+                                    name: "staff_id",
+                                    rules: [{ required: true, whitespace: true, message: "Please enter your staff id" }],
+                                    input: true
+                                },
+                                {
+                                    label: "Password",
+                                    name: "password",
+                                    rules: [{ required: true, whitespace: true, message: "Please enter your password" }],
+                                    password: true
+                                },
 
-                        ]}
-                    />
-                    <ButtonSubmit
-                        classLogin="login"
-                        button={[
-                            {
-                                name: "login",
-                                icon: UserOutlined
-                            }
-                        ]}
-                    />
+                            ]}
+                        />
+                        <ButtonSubmit
+                            classLogin="login"
+                            button={[
+                                {
+                                    type: "submit",
+                                    name: "login",
+                                    icon: UserOutlined
+                                }
+                            ]}
+                        />
+                    </Form>
                 </Card>
             </div>
         </>
