@@ -78,7 +78,6 @@ export default function AdminForm() {
                     {
                         name: "Save",
                         icon: SaveFilled,
-
                     },
                 ]}
             />

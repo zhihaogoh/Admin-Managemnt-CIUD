@@ -1,7 +1,7 @@
 import { Button } from "antd";
 import PropTypes from "prop-types";
 
-export default function ButtonSubmit({ classLogin, button }) {
+export default function ButtonSubmit({ type, classLogin, button }) {
   const handleButtonClick = (item) => {
     item.onClick();
   };
@@ -11,6 +11,7 @@ export default function ButtonSubmit({ classLogin, button }) {
         const Icon = item.icon;
         return (
           <Button
+            htmlType={item.type ?? type ?? "button"}
             key={index}
             icon={<Icon />}
             onClick={() => handleButtonClick(item)}
@@ -24,9 +25,11 @@ export default function ButtonSubmit({ classLogin, button }) {
 }
 
 ButtonSubmit.propTypes = {
+  type: PropTypes.string,
   classLogin: PropTypes.string.isRequired,
   button: PropTypes.arrayOf(
     PropTypes.shape({
+      type: PropTypes.oneOf(["button", "submit", "reset"]),
       class: PropTypes.string.isRequired,
       name: PropTypes.string.isRequired,
       icon: PropTypes.elementType.isRequired,
