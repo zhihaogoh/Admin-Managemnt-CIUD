@@ -59,7 +59,7 @@ export default function FormGroupInput({ form }) {
                                         value={item.value}
                                         type={isPhoneNumber ? "number" : isDate ? "date" : "text"}
                                         onChange={item.onChange}
-                                        disabled = {item.disabled}
+                                        disabled={item.disabled}
                                     />
                                 </Form.Item>
                             ) : (
@@ -147,12 +147,17 @@ export default function FormGroupInput({ form }) {
                         }
                         {
                             item.password === true && (
-                                <Input.Password
+                                <Form.Item
                                     name={item.name}
-                                    placeholder={item.placeholder}
-                                    value={item.value}
-                                    onChange={item.onChange}
-                                />
+                                    rules={item.rules || []}
+                                >
+                                    <Input.Password
+                                        name={item.name}
+                                        placeholder={item.placeholder}
+                                        value={item.value}
+                                        onChange={item.onChange}
+                                    />
+                                </Form.Item>
                             )
                         }
                     </div>
