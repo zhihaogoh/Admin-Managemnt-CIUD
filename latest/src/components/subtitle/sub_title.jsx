@@ -4,7 +4,7 @@ import { Button } from "antd";
 
 export default function Subtitle({ type, detail, button, datePicker, status }) {
   const handleButtonClick = (item) => {
-    item.onClick();
+    item.onClick?.();
   };
   return (
     <div className="subtitle my-3">
@@ -19,7 +19,7 @@ export default function Subtitle({ type, detail, button, datePicker, status }) {
               const Icon = item.icon; //设置icon 的data
               return (
                 <Button
-                  type={type}
+                  htmlType={item.type ?? type ?? "button"}
                   key={index}
                   icon={<Icon />}
                   onClick={() => handleButtonClick(item)}
@@ -38,6 +38,7 @@ export default function Subtitle({ type, detail, button, datePicker, status }) {
                 const Icon = item.icon;
                 return (
                   <Button
+                    htmlType={item.type ?? type ?? "button"}
                     key={index}
                     icon={<Icon />}
                     onClick={() => handleButtonClick(item)}
@@ -57,11 +58,12 @@ export default function Subtitle({ type, detail, button, datePicker, status }) {
 }
 
 Subtitle.propTypes = {
-  type: PropTypes.string.isRequired,
+  type: PropTypes.string,
   detail: PropTypes.string.isRequired,
   button: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string.isRequired,
+      type: PropTypes.oneOf(["button", "submit", "reset"]),
       icon: PropTypes.elementType.isRequired,
       link: PropTypes.string,
       onClick: PropTypes.func,

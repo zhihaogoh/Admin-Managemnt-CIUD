@@ -3,10 +3,11 @@ import BreadCrumb from "../components/Breadcrumb/breadcrumb";
 import Subtitle from "../components/subtitle/sub_title";
 import Title from "../components/title/title";
 import FormGroup from "../components/form_group/form_group";
+import { Form } from "antd";
 
 export default function NewProduct() {
     return (
-        <>
+        <Form>
             <BreadCrumb items={[{ name: "Dashboard", path: "/" },
             { name: "Product & Inventory", path: "/product" },
             { name: "New Product & Stock Entry" },
@@ -14,7 +15,7 @@ export default function NewProduct() {
             ]} />
             <Title title={"New Product & Stock Entry"} />
             <Subtitle
-                status ={true}
+                status={true}
                 detail={
                     "Create catalog items, configure SKU variants, set warehouse inventory allocation, and define pricing rules."
                 }
@@ -36,13 +37,17 @@ export default function NewProduct() {
                     {
                         label: "Product Name",
                         name: "productName",
+                        rules: [{ required: true, whitespace: true, message: "Please enter your product" }],
                         input: true
                     },
                     {
                         label: "Category",
                         name: "category",
                         select: true,
+                        rules: [{ required: true, whitespace: true, message: "Please select your category" }],
+
                         option: [
+                            { label: "Please select category", value: "default", disabled: "disabled" },
                             { label: "Fiction", value: "fiction" },
                             { label: "Non-Fiction", value: "non_fiction" },
                             { label: "Other", value: "other" },
@@ -51,11 +56,13 @@ export default function NewProduct() {
                     {
                         label: "Brand",
                         name: "brand",
+                        rules: [{ required: true, whitespace: true, message: "Please enter your brand" }],
                         input: true
                     },
                     {
                         label: "Product Description",
                         name: "productDescription",
+                        rules: [{ required: true, whitespace: true, message: "Please enter your product description" }],
                         textarea: true
                     }
                 ]}
@@ -66,6 +73,7 @@ export default function NewProduct() {
                     {
                         label: "Please Upload product images",
                         name: "productImages",
+                        rules: [{ required: true, whitespace: true, message: "Please upload your product image" }],
                         upload: true
                     }
                 ]}
@@ -76,16 +84,19 @@ export default function NewProduct() {
                     {
                         label: "Price",
                         name: "price",
+                        rules: [{ required: true, whitespace: true, message: "Please enter your price" }],
                         input: true
                     },
                     {
-                        label: "discount",
+                        label: "Discount",
                         name: "discount",
+                        rules: [{ required: true, whitespace: true, message: "Please enter your discount" }],
                         input: true
                     },
                     {
-                        label: "total price",
+                        label: "Total price",
                         name: "totalPrice",
+                        disabled: "disabled",
                         input: true
                     }
                 ]}
@@ -94,26 +105,33 @@ export default function NewProduct() {
             />
             <FormGroup
                 title={"Step 4 : Set Inventory & Stock"}
-                formCol2={[
+                formCol3={[
                     {
                         label: "SKU",
-
+                        rules: [{ required: true, whitespace: true, message: "Please enter your SKU" }],
                         name: "sku",
                         input: true
                     },
                     {
-                        label: "Stock Quantity",
-                        name: "stockQuantity",
+                        label: "ISBN",
+                        rules: [{ required: true, whitespace: true, message: "Please enter your ISBN" }],
+                        name: "ISBN",
                         input: true
                     },
-                ]}
-                formCol1={[
                     {
-                        label: "Warehouse Location",
-                        name: "warehouseLocation",
+                        label: "Quantity",
+                        name: "quantity",
+                        rules: [{ required: true, whitespace: true, message: "Please enter your Quantity" }],
                         input: true
                     },
                 ]}
+                // formCol1={[
+                //     {
+                //         label: "Warehouse Location",
+                //         name: "warehouseLocation",
+                //         input: true
+                //     },
+                // ]}
             />
             <FormGroup
                 title={"Step 5 : Set status & visibility"}
@@ -124,9 +142,9 @@ export default function NewProduct() {
                         switch: true
                     },
                 ]}
-                    />
-            
+            />
 
-        </>
+
+        </Form>
     );
 }

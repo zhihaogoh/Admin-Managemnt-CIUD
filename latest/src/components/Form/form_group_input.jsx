@@ -1,4 +1,4 @@
-import { Checkbox, Input, Select } from "antd";
+import { Checkbox, Form, Input, Select } from "antd";
 import PropTypes from "prop-types";
 import { PlusOutlined } from '@ant-design/icons';
 import { Image, Upload } from 'antd';
@@ -35,6 +35,7 @@ export default function FormGroupInput({ form }) {
     );
     return (
         <>
+
             {form.map((item, index) => {
                 const isPhoneNumber = item.name.toLowerCase().includes("phone");
                 const isDate = item.name.toLowerCase().includes("date");
@@ -47,67 +48,90 @@ export default function FormGroupInput({ form }) {
                         )}
                         {
                             item.input === true ? (
-                                <Input
-
-                                    label={item.label}
+                                <Form.Item
                                     name={item.name}
-                                    placeholder={item.placeholder}
-                                    value={item.value}
-                                    type={isPhoneNumber ? "number" : isDate ? "date" : "text"}
-                                    onChange={item.onChange}
-                                />
+                                    rules={item.rules || []}
+                                >
+                                    <Input
+                                        label={item.label}
+                                        name={item.name}
+                                        placeholder={item.placeholder}
+                                        value={item.value}
+                                        type={isPhoneNumber ? "number" : isDate ? "date" : "text"}
+                                        onChange={item.onChange}
+                                        disabled = {item.disabled}
+                                    />
+                                </Form.Item>
                             ) : (
                                 ""
                             )
                         }
                         {
                             item.select === true ? (
-                                <Select
-                                    label={item.label}
+                                <Form.Item
                                     name={item.name}
-                                    className="w-100"
-                                    defaultValue={item.option[0]?.label}
-                                    options={item.option}
-                                />
+                                    rules={item.rules || []}
+                                >
+                                    <Select
+                                        label={item.label}
+                                        name={item.name}
+                                        className="w-100"
+                                        defaultValue={item.option[0]?.label}
+                                        options={item.option}
+                                        disabled={item.disabled}
+                                    />
+                                </Form.Item>
+
                             ) : (
                                 ""
                             )
                         }
                         {
                             item.textarea === true && (
-                                <textarea
-                                    label={item.label}
+                                <Form.Item
                                     name={item.name}
-                                    className="form-control"
-                                    placeholder={item.placeholder}
-                                    value={item.value}
-                                    onChange={item.onChange}
-                                />
+                                    rules={item.rules || []}
+                                >
+                                    <Input.TextArea
+                                        label={item.label}
+                                        name={item.name}
+                                        className="form-control"
+                                        placeholder={item.placeholder}
+                                        value={item.value}
+                                        onChange={item.onChange}
+                                    />
+                                </Form.Item>
+
                             )
                         }
                         {
                             item.upload === true && (
                                 <>
-                                    <Upload
-                                        action="https://660d2bd96ddfa2943b33731c.mockapi.io/api/upload"
-                                        listType="picture-card"
-                                        fileList={fileList}
-                                        onPreview={handlePreview}
-                                        onChange={handleChange}
+                                    <Form.Item
+                                        name={item.name}
+                                        rules={item.rules || []}
                                     >
-                                        {fileList.length >= 8 ? null : uploadButton}
-                                    </Upload>
-                                    {previewImage && (
-                                        <Image
-                                            styles={{ root: { display: 'none' } }}
-                                            preview={{
-                                                open: previewOpen,
-                                                onOpenChange: (open) => setPreviewOpen(open),
-                                                afterOpenChange: (open) => !open && setPreviewImage(''),
-                                            }}
-                                            src={previewImage}
-                                        />
-                                    )}
+                                        <Upload
+                                            action="https://660d2bd96ddfa2943b33731c.mockapi.io/api/upload"
+                                            listType="picture-card"
+                                            fileList={fileList}
+                                            onPreview={handlePreview}
+                                            onChange={handleChange}
+                                        >
+                                            {fileList.length >= 8 ? null : uploadButton}
+                                        </Upload>
+                                        {previewImage && (
+                                            <Image
+                                                styles={{ root: { display: 'none' } }}
+                                                preview={{
+                                                    open: previewOpen,
+                                                    onOpenChange: (open) => setPreviewOpen(open),
+                                                    afterOpenChange: (open) => !open && setPreviewImage(''),
+                                                }}
+                                                src={previewImage}
+                                            />
+                                        )}
+                                    </Form.Item>
                                 </>
                             )
                         }
@@ -150,11 +174,13 @@ FormGroupInput.propTypes = {
             onChange: PropTypes.func,
             option: PropTypes.arrayOf(PropTypes.shape({
                 label: PropTypes.string.isRequired,
-                value: PropTypes.string.isRequired
+                value: PropTypes.string.isRequired,
+                disabled: PropTypes.string
             })),
             textarea: PropTypes.bool,
             switch: PropTypes.bool,
-            password : PropTypes.bool
+            password: PropTypes.bool,
+            rules: PropTypes.arrayOf(PropTypes.oneOfType([PropTypes.object, PropTypes.func]))
         })
     )
 
