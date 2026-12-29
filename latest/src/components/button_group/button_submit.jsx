@@ -3,7 +3,9 @@ import PropTypes from "prop-types";
 
 export default function ButtonSubmit({ type, classLogin, button }) {
   const handleButtonClick = (item) => {
-    item.onClick();
+    if (typeof item.onClick === "function") {
+      item.onClick();
+    }
   };
   return (
     <div className={classLogin === "login" ? "login" : "submit_group"}>
@@ -14,6 +16,7 @@ export default function ButtonSubmit({ type, classLogin, button }) {
             htmlType={item.type ?? type ?? "button"}
             key={index}
             icon={<Icon />}
+            loading={item.loading}
             onClick={() => handleButtonClick(item)}
           >
             {item.name}
@@ -35,6 +38,7 @@ ButtonSubmit.propTypes = {
       icon: PropTypes.elementType.isRequired,
       link: PropTypes.string,
       onClick: PropTypes.func,
+      loading: PropTypes.bool,
     }),
   ),
 }
