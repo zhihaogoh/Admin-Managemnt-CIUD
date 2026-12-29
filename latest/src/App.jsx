@@ -11,60 +11,69 @@ import ChangePassword from "./pages/change_password";
 import AdminList from "./pages/admin_list";
 import AdminForm from "./pages/admin_form";
 import Login from "./pages/login";
+import ProtectedRoute from "./service/protected_route/ProtectedRoute";
 // import Login from "./pages/login";
 
 function App() {
   const router = createBrowserRouter([
     {
-      path: "/",
+
       element: <AdminLayout />,
       children: [
+
         {
-          index: true,
-          element: <Dashboard />,
-        },
-        {
-          path: "/product",
-          element: <Product />
-        },
-        {
-          path: "/customer",
-          element: <Customer />
-        },
-        {
-          path: "/customer_profile",
-          element: <CustomerProfile />
-        },
-        {
-          path: "/new_product",
-          element: <NewProduct />
-        },
-        {
-          path: "/order_record",
-          element: <OrderRecord />
-        },
-        {
-          path: "/profile",
-          element: <Profile />
-        },
-        {
-          path: "/change_password",
-          element: <ChangePassword />
-        },
-        {
-          path: "/admin",
-          element: <AdminList />
-        },
-        {
-          path: "/admin_form",
-          element: <AdminForm />
+          element: <ProtectedRoute />,
+          children: [
+            {
+              index: true,
+              path: "/",
+              element: <Dashboard />,
+            },
+            {
+              path: "/product",
+              element: <Product />
+            },
+            {
+              path: "/customer",
+              element: <Customer />
+            },
+            {
+              path: "/customer_profile",
+              element: <CustomerProfile />
+            },
+            {
+              path: "/new_product",
+              element: <NewProduct />
+            },
+            {
+              path: "/order_record",
+              element: <OrderRecord />
+            },
+            {
+              path: "/profile",
+              element: <Profile />
+            },
+            {
+              path: "/change_password",
+              element: <ChangePassword />
+            },
+            {
+              path: "/admin",
+              element: <AdminList />
+            },
+            {
+              path: "/admin_form",
+              element: <AdminForm />
+            }
+
+          ],
         }
-      ],
+      ]
     },
     {
       path: "/login",
       element: <Login />
-    }
+    },
   ]);
 
   return (

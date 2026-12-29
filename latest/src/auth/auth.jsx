@@ -13,7 +13,7 @@ export const handleLogin = async (email, password) => {
   return response;
 };
 
-export const getUser = async () => {
+export const getAdmin = async () => {
   try {
     const response = await apiGet("/admin");
     return response.user ?? response.data ?? response;
@@ -21,6 +21,20 @@ export const getUser = async () => {
     if (error.status === 401) {
       setAccessToken(null);
     }
+    throw error;
+  }
+};
+export const handleLogout = async () => {
+  try {
+    const response = await apiPost("/admin_logout");
+    setAccessToken(null);
+    console.log("Logout successful:", response);
+  } catch (error) {
+    if (error.status === 401) {
+      setAccessToken(null);
+      return;
+    }
+    console.error("Logout error:", error);
     throw error;
   }
 };
