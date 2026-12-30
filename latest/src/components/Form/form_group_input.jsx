@@ -51,13 +51,18 @@ export default function FormGroupInput({ form }) {
                                 <Form.Item
                                     name={item.name}
                                     rules={item.rules || []}
+                                    //only number can input for input mode
+                                    normalize={isPhoneNumber
+                                        ? (value) => (value ?? "").replace(/[^0-9]/g, "")
+                                        : undefined}
                                 >
                                     <Input
                                         label={item.label}
                                         name={item.name}
                                         placeholder={item.placeholder}
                                         value={item.value}
-                                        type={isPhoneNumber ? "number" : isDate ? "date" : "text"}
+                                        type={isPhoneNumber ? "tel" : isDate ? "date" : "text"}
+                                        inputMode={isPhoneNumber ? "numeric" : undefined}
                                         onChange={item.onChange}
                                         disabled={item.disabled}
                                     />

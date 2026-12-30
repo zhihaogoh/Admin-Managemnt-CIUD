@@ -4,14 +4,16 @@ import Subtitle from "../components/subtitle/sub_title";
 import Title from "../components/title/title";
 import FormGroup from "../components/form_group/form_group";
 import { useEffect, useState } from "react";
-import { getProfile } from "../auth/auth";
+import { getProfile, updateProfile } from "../auth/auth";
 import { Alert, Form } from "antd";
+import { useNavigate } from "react-router";
 
 export default function Profile() {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
+    const navigate = useNavigate();
     useEffect(() => {
         let active = true;
         const loadProfile = async () => {
@@ -33,13 +35,21 @@ export default function Profile() {
         loadProfile();
         return () => { active = false; };
     }, [form])
-    const handleSubmit = async () => {
+    const handleSubmit = async ({first_name,last_name,email,phone_number}) => {
         if (submitting) return;
         setSubmitting(true);
         setError("");
+        try{
+            await updateProfile({first_name,last_name,email,phone_number});
+            navigate("/", { replace: true });
+        }catch (error) {
+            setError(error.message || "Unable to update your profile. Please try again.");
+        } finally {
+            setSubmitting(false);
+        }
 
     }
-    
+
     return (
         <>
             <BreadCrumb items={[{ name: "Dashboard", path: "/" }, { name: "Profile" }]} />

@@ -47,3 +47,23 @@ export const getProfile = async () => {
     console.error("Get profile error", error);
   }
 };
+
+export const updateProfile = async ({
+  first_name,
+  last_name,
+  email,
+  phone_number,
+}) => {
+  try {
+    const response = await apiPost("/edit_admin", {
+      first_name,
+      last_name,
+      email,
+      phone_number,
+    });
+    return response.admin;
+  } catch (error) {
+    console.error("update profile error", error);
+    throw error;
+  }
+}
