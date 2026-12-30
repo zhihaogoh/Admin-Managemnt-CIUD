@@ -4,7 +4,10 @@ import { Button } from "antd";
 
 export default function Subtitle({ type, detail, button, datePicker, status }) {
   const handleButtonClick = (item) => {
-    item.onClick?.();
+    if (typeof item.onClick === "function") {
+      item.onClick();
+      console.log("loading")
+    }
   };
   return (
     <div className="subtitle my-3">
@@ -22,6 +25,7 @@ export default function Subtitle({ type, detail, button, datePicker, status }) {
                   htmlType={item.type ?? type ?? "button"}
                   key={index}
                   icon={<Icon />}
+                  loading={item.loading}
                   onClick={() => handleButtonClick(item)}
                 >
                   {item.name}
@@ -41,6 +45,7 @@ export default function Subtitle({ type, detail, button, datePicker, status }) {
                     htmlType={item.type ?? type ?? "button"}
                     key={index}
                     icon={<Icon />}
+                    loading={item.loading}
                     onClick={() => handleButtonClick(item)}
                   >
                     {item.name}
@@ -67,8 +72,10 @@ Subtitle.propTypes = {
       icon: PropTypes.elementType.isRequired,
       link: PropTypes.string,
       onClick: PropTypes.func,
+      loading: PropTypes.bool,
+
     }),
   ),
-  status : PropTypes.bool.isRequired,
+  status: PropTypes.bool.isRequired,
   datePicker: PropTypes.bool.isRequired,
 };

@@ -38,3 +38,12 @@ export const handleLogout = async () => {
     throw error;
   }
 };
+export const getProfile = async () => {
+  try {
+    const response = await apiGet("/admin");
+    console.log(response);
+    return response.admin;
+  } catch (error) {
+    console.error("Get profile error", error);
+  }
+};
