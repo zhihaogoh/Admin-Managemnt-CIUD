@@ -7,12 +7,32 @@ import { Button, Input, Layout, theme } from "antd";
 import DropDown from "../../components/DropDownMenu/drop_down";
 import profileLogo from "../../assets/image/HavanLogo.png";
 import PropTypes from "prop-types";
+import { useEffect, useState } from "react";
+import { getAdmin } from "../../auth/auth";
 
 const { Header } = Layout;
 export default function AdminHeader({ collapsed, setCollapsed }) {
   const {
     token: { colorBgContainer },
   } = theme.useToken();
+  const [admin, setAdmin] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    const loadProfile = async () => {
+      try {
+        const result = await getAdmin();
+        setAdmin(result?.admin ?? result);
+      } catch (error) {
+        if (active) setError(error.message);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadProfile();
+    return () => { active = false; };
+  }, [])
   return (
     <>
       <Header
@@ -47,7 +67,17 @@ export default function AdminHeader({ collapsed, setCollapsed }) {
           className="profile"
           style={{ justifySelf: "end", marginRight: 16 }}
         >
-          <DropDown img={profileLogo} account={"Abc"} position={"Director"} />
+          {loading ? (
+            <span role="status">Loading profile...</span>
+          ) : error ? (
+            <span role="alert">Unable to load profile</span>
+          ) : admin ? (
+            <DropDown
+              img={profileLogo}
+              account={admin.first_name ?? ""}
+              position={admin.admin_role ?? ""}
+            />
+          ) : null}
         </div>
       </Header>
     </>
