@@ -4,6 +4,7 @@ import {
   setAccessToken,
 } from "../service/api";
 
+//login
 export const handleLogin = async (email, password) => {
   const response = await apiPost("/admin_login", { email, password });
   if (!response.access_token) {
@@ -12,7 +13,7 @@ export const handleLogin = async (email, password) => {
   setAccessToken(response.access_token);
   return response;
 };
-
+//get header admin
 export const getAdmin = async () => {
   try {
     const response = await apiGet("/admin");
@@ -24,6 +25,7 @@ export const getAdmin = async () => {
     throw error;
   }
 };
+//logout
 export const handleLogout = async () => {
   try {
     const response = await apiPost("/admin_logout");
@@ -38,6 +40,7 @@ export const handleLogout = async () => {
     throw error;
   }
 };
+//get profile
 export const getProfile = async () => {
   try {
     const response = await apiGet("/admin");
@@ -48,6 +51,7 @@ export const getProfile = async () => {
   }
 };
 
+//update profile
 export const updateProfile = async ({
   first_name,
   last_name,
@@ -68,6 +72,7 @@ export const updateProfile = async ({
   }
 }
 
+//admin change password
 export const changePassword = async ({
   current_password,
   new_password,
@@ -86,3 +91,25 @@ export const changePassword = async ({
     throw error;
   }
 };
+
+//list admin
+export const getListAdmin = async () => {
+  try {
+    const response = await apiGet("/admins");
+    // console.log(response);
+    return response;
+  } catch (error) {
+    console.error("Get profile error", error);
+  }
+}
+
+//list user
+export const getListUser = async () => {
+  try {
+    const response = await apiGet("/users");
+    // console.log(response);
+    return response;
+  } catch (error) {
+    console.error("Get profile error", error);
+  }
+}

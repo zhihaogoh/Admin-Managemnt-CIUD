@@ -12,11 +12,33 @@ import Title from "../components/title/title";
 import CardReport from "../components/card/card_report";
 import Fliter from "../components/fliter/fliter";
 import ListingCustomer from "../components/customer/listing_customer";
-import { users } from "../data/data";
 import { useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { getListUser } from "../auth/auth";
 
 export default function Customer() {
+
   const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    const loadProfile = async () => {
+      try {
+        const result = await getListUser();
+        setUser(result?.admins ?? result);
+        console.log(result)
+      } catch (error) {
+        if (active) setError(error.message);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+    loadProfile();
+    return () => { active = false; };
+  }, [])
   return (
     <>
       <BreadCrumb
@@ -24,7 +46,7 @@ export default function Customer() {
       />
       <Title title={"Customer"} />
       <Subtitle
-      status ={true}
+        status={true}
         detail={
           "Manage registered buyers, enterprise wholesale accounts, customer segments, and staff administrative roles."
         }
@@ -86,28 +108,36 @@ export default function Customer() {
           },
         ]}
       />
-      <Fliter
-        placeholder="Search by customer name, email, company, phone, ID..."
-        categories={[
-          {
-            value: 0,
-            label: "Categories type",
-          },
-          {
-            value: 1,
-            label: "Member",
-          },
-          {
-            value: 2,
-            label: "Non member",
-          },
-          {
-            value: 3,
-            label: "Company",
-          },
-        ]}
-      />
-      <ListingCustomer customer={users} />
+      {loading ? (
+        <span role="status">Loading profile...</span>
+      ) : error ? (
+        <span role="alert">Unable to load profile</span>
+      ) : user ? (
+        <>
+          <Fliter
+            placeholder="Search by customer name, email, company, phone, ID..."
+            categories={[
+              {
+                value: 0,
+                label: "Categories type",
+              },
+              {
+                value: 1,
+                label: "Member",
+              },
+              {
+                value: 2,
+                label: "Non member",
+              },
+              {
+                value: 3,
+                label: "Company",
+              },
+            ]}
+          />
+          <ListingCustomer customer={user} />
+        </>
+      ) : null}
     </>
   );
 }
