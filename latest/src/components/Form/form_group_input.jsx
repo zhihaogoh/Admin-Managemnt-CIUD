@@ -81,7 +81,7 @@ export default function FormGroupInput({ form }) {
                                         label={item.label}
                                         name={item.name}
                                         className="w-100"
-                                        defaultValue={item.option[0]?.label}
+                                        placeholder={item.placeholder ?? item.option[0]?.label}
                                         options={item.option}
                                         disabled={item.disabled}
                                     />

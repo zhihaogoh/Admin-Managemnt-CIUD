@@ -44,8 +44,8 @@ export default function ListingCustomer({ customer }) {
 
           {
             title: "Type",
-            dataIndex: "user_role",
-            key: "user_role",
+            key: "role",
+            render: (_, record) => record.admin_role ?? record.user_role ?? "-",
           },
           {
             title: "Phone number",
@@ -93,6 +93,7 @@ ListingCustomer.propTypes = {
       last_name: PropTypes.string.isRequired,
       email: PropTypes.string.isRequired,
       user_role: PropTypes.string.isRequired,
+      admin_role: PropTypes.string.isRequired,
       phone_number: PropTypes.oneOfType([
         PropTypes.string,
         PropTypes.oneOf([null]),

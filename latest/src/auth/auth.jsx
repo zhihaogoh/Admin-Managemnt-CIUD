@@ -113,3 +113,26 @@ export const getListUser = async () => {
     console.error("Get profile error", error);
   }
 }
+
+//add admin
+export const handleRegisterAdmin = async ({
+  first_name,
+  last_name,
+  email,
+  password,
+  status,
+  admin_role,
+  phone_number
+}) => {
+  const response = await apiPost("/admin", {
+    first_name,
+    last_name,
+    email,
+    password,
+    status,
+    admin_role,
+    phone_number
+  });
+  console.log("Add admin successful", response);
+  return response;
+};
