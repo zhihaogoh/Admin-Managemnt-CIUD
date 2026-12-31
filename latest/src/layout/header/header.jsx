@@ -5,7 +5,6 @@ import {
 } from "@ant-design/icons";
 import { Button, Input, Layout, theme } from "antd";
 import DropDown from "../../components/DropDownMenu/drop_down";
-import profileLogo from "../../assets/image/HavanLogo.png";
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 import { getAdmin } from "../../auth/auth";
@@ -73,7 +72,6 @@ export default function AdminHeader({ collapsed, setCollapsed }) {
             <span role="alert">Unable to load profile</span>
           ) : admin ? (
             <DropDown
-              img={profileLogo}
               account={admin.first_name ?? ""}
               position={admin.admin_role ?? ""}
             />

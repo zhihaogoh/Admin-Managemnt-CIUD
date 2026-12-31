@@ -16,12 +16,12 @@ const items = [
   },
   {
     key: "2",
-    label: <a href="/profile">Profile</a>,
+    label: <a className="text-decoration-none" href="/profile">Profile</a>,
     icon: <AccountBookFilled />,
   },
   {
     key: "3",
-    label: <a href="/change_password">Change Password</a>,
+    label: <a className="text-decoration-none" href="/change_password">Change Password</a>,
     icon: <SettingOutlined />,
   },
     {
@@ -30,7 +30,7 @@ const items = [
     icon: <LogoutOutlined />,
   },
 ];
-export default function DropDown({ account, position, img }) {
+export default function DropDown({ account, position }) {
   const { logoutAdmin } = useAuth();
   const navigate = useNavigate();
   const [loggingOut, setLoggingOut] = useState(false);
@@ -56,7 +56,6 @@ export default function DropDown({ account, position, img }) {
   return (
     <>
       {contextHolder}
-      <img src={img} alt={img} />
       <div className="account">
         <span>{account}</span>
         <span>{position}</span>
@@ -74,6 +73,5 @@ export default function DropDown({ account, position, img }) {
 
 DropDown.propTypes ={
     account: PropTypes.string.isRequired,
-    img: PropTypes.string.isRequired,
     position: PropTypes.string.isRequired
 }

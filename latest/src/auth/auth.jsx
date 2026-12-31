@@ -67,3 +67,22 @@ export const updateProfile = async ({
     throw error;
   }
 }
+
+export const changePassword = async ({
+  current_password,
+  new_password,
+  new_password_confirmation,
+}) => {
+  try {
+    const response = await apiPost("/edit_admin_password", {
+      current_password,
+      new_password,
+      new_password_confirmation,
+    });
+    console.log("Password changed successfully:", response);
+    return response;
+  } catch (error) {
+    console.error("Error changing password:", error);
+    throw error;
+  }
+};
