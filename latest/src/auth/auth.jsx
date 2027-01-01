@@ -148,3 +148,32 @@ export const deleteAdmin = async (id) => {
     throw error;
   }
 };
+
+export const getAdminId = async (id) => {
+  try {
+    const response = await apiGet(`/admin/${encodeURIComponent(id)}`);
+    return response.admin;
+  } catch (error) {
+    if (error.status === 401) {
+      setAccessToken(null);
+    }
+    throw error;
+  }
+};
+
+export const updateAdmin = async ({
+  admin_id,
+  status,
+  admin_role,
+}) => {
+  try {
+    const response = await apiPost(`/admin/${admin_id}`, {
+      status,
+      admin_role,
+    });
+    return response.admin;
+  } catch (error) {
+    console.error("update profile error", error);
+    throw error;
+  }
+}

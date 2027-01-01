@@ -100,7 +100,7 @@ export default function AdminForm() {
                             option: [
                                 { label: "Please select your status", value: "default" , disabled: "disabled" },
                                 { label: "Active", value: "0" },
-                                { label: "deactive", value: "1" },
+                                { label: "Deactive", value: "1" },
                             ]
                         },
                     ]}

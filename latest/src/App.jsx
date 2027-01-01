@@ -12,6 +12,7 @@ import AdminList from "./pages/admin_list";
 import AdminForm from "./pages/admin_form";
 import Login from "./pages/login";
 import ProtectedRoute from "./service/protected_route/ProtectedRoute";
+import UpdateAdminForm from "./pages/update_admin_form";
 // import Login from "./pages/login";
 
 function App() {
@@ -62,8 +63,12 @@ function App() {
               element: <AdminList />
             },
             {
-              path: "/admin_form/:Admin_id?",
+              path: "/admin_form",
               element: <AdminForm />
+            },
+            {
+              path: "/update_admin_form/:Admin_id",
+              element: <UpdateAdminForm />
             }
 
           ],
