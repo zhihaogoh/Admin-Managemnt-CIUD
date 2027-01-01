@@ -23,7 +23,7 @@ export default function AdminForm() {
         setError("");
         try {
             await handleRegisterAdmin({ first_name, last_name, email, phone_number, password, status, admin_role });
-            navigate("/", { replace: true });
+            navigate("/admin", { replace: true });
         } catch (error) {
             setError(error.message || "Unable to update your profile. Please try again.");
         } finally {

@@ -1,9 +1,25 @@
 import { DeleteOutlined, EditFilled } from "@ant-design/icons";
-import { Button, Card, message, Popconfirm, Space } from "antd";
+import { Button, Card, Popconfirm, Space } from "antd";
 import PropTypes from "prop-types";
 import TableListing from "../table_listnig/table_listing";
+import { useNavigate } from "react-router";
+import { deleteAdmin } from "../../auth/auth";
 
-export default function ListingCustomer({ customer }) {
+export default function ListingCustomer({ link, customer }) {
+  // const navigate = useNavigate();
+  const toDeleteAddress = async (Admin_id) => {
+    // Implement delete functionality here
+    try {
+      const response = await deleteAdmin(Admin_id);
+      if(response){
+      window.location.reload();
+      }
+    } catch (error) {
+      console.error("Error deleting admin:", error);
+    }
+  };
+
+
   return (
     <Card>
       <TableListing
@@ -55,7 +71,7 @@ export default function ListingCustomer({ customer }) {
           {
             title: "Action",
             key: "action",
-            render: () => (
+            render: (_, record) => (
               <Space size="medium">
                 <Button className="p-0 border-0">
                   <EditFilled />
@@ -67,7 +83,7 @@ export default function ListingCustomer({ customer }) {
                   cancelText="Cancel"
                   okButtonProps={{ danger: true }}
                   onConfirm={() => {
-                    message.success("Customer deleted successfully");
+                    toDeleteAddress(record.id);
                   }}
                 >
                   <Button
@@ -87,8 +103,10 @@ export default function ListingCustomer({ customer }) {
 }
 
 ListingCustomer.propTypes = {
+  link: PropTypes.string,
   customer: PropTypes.arrayOf(
     PropTypes.shape({
+      id: PropTypes.number.isRequired,
       first_name: PropTypes.string.isRequired,
       last_name: PropTypes.string.isRequired,
       email: PropTypes.string.isRequired,

@@ -1,4 +1,5 @@
 import {
+  apiDelete,
   apiGet,
   apiPost,
   setAccessToken,
@@ -135,4 +136,15 @@ export const handleRegisterAdmin = async ({
   });
   console.log("Add admin successful", response);
   return response;
+};
+
+//delete admin
+export const deleteAdmin = async (id) => {
+  try {
+    const response = await apiDelete(`/admin/${encodeURIComponent(id)}`);
+    return response;
+  } catch (error) {
+    console.error("Error deleting admin:", error);
+    throw error;
+  }
 };
