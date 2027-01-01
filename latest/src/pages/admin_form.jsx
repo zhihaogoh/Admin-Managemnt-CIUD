@@ -33,7 +33,7 @@ export default function AdminForm() {
     }
     return (
         <>
-            <BreadCrumb items={[{ name: "Dashboard", path: "/" }, { name: "Admin list", path: "admin" }, { name: "Add admin" }]} />
+            <BreadCrumb items={[{ name: "Dashboard", path: "/" }, { name: "Admin list", path: "/admin" }, { name: "Add admin" }]} />
             <Title title={"Add admin"} />
             <Subtitle
                 status={false}

@@ -62,7 +62,7 @@ function App() {
               element: <AdminList />
             },
             {
-              path: "/admin_form",
+              path: "/admin_form/:Admin_id?",
               element: <AdminForm />
             }
 

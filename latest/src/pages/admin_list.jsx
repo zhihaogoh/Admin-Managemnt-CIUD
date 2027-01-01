@@ -82,7 +82,7 @@ export default function AdminList() {
                             },
                         ]}
                     />
-                    <ListingCustomer customer={admin}  link={"admin"}/>
+                    <ListingCustomer customer={admin}  link={"admin_form"}/>
                 </>
             ) : null}
 

@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 import { deleteAdmin } from "../../auth/auth";
 
 export default function ListingCustomer({ link, customer }) {
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   const toDeleteAddress = async (Admin_id) => {
     // Implement delete functionality here
     try {
@@ -18,7 +18,10 @@ export default function ListingCustomer({ link, customer }) {
       console.error("Error deleting admin:", error);
     }
   };
-
+  const handleEdit = (Admin_id) => {
+    navigate(`/${link}/${Admin_id}`);
+  }
+  
 
   return (
     <Card>
@@ -73,7 +76,7 @@ export default function ListingCustomer({ link, customer }) {
             key: "action",
             render: (_, record) => (
               <Space size="medium">
-                <Button className="p-0 border-0">
+                <Button  className="p-0 border-0" onClick={() => handleEdit(record.id)}>
                   <EditFilled />
                 </Button>
                 <Popconfirm
