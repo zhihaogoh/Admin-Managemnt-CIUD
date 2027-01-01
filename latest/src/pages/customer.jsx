@@ -135,7 +135,7 @@ export default function Customer() {
               },
             ]}
           />
-          <ListingCustomer customer={user} />
+          <ListingCustomer customer={user}  />
         </>
       ) : null}
     </>

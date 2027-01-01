@@ -11,8 +11,8 @@ export default function ListingCustomer({ link, customer }) {
     // Implement delete functionality here
     try {
       const response = await deleteAdmin(Admin_id);
-      if(response){
-      window.location.reload();
+      if (response) {
+        window.location.reload();
       }
     } catch (error) {
       console.error("Error deleting admin:", error);
@@ -21,7 +21,7 @@ export default function ListingCustomer({ link, customer }) {
   const handleEdit = (Admin_id) => {
     navigate(`/${link}/${Admin_id}`);
   }
-  
+
 
   return (
     <Card>
@@ -75,27 +75,33 @@ export default function ListingCustomer({ link, customer }) {
             title: "Action",
             key: "action",
             render: (_, record) => (
+
               <Space size="medium">
-                <Button  className="p-0 border-0" onClick={() => handleEdit(record.id)}>
+
+                <Button className="p-0 border-0" onClick={() => handleEdit(record.id)}>
                   <EditFilled />
                 </Button>
-                <Popconfirm
-                  title="Delete customer"
-                  description="Are you sure you want to delete this customer?"
-                  okText="Delete"
-                  cancelText="Cancel"
-                  okButtonProps={{ danger: true }}
-                  onConfirm={() => {
-                    toDeleteAddress(record.id);
-                  }}
-                >
-                  <Button
-                    type="text"
-                    danger
-                    icon={<DeleteOutlined />}
-                    aria-label="Delete customer"
-                  />
-                </Popconfirm>
+
+                {record.admin_role ? (
+                  <Popconfirm
+                    title="Delete customer"
+                    description="Are you sure you want to delete this customer?"
+                    okText="Delete"
+                    cancelText="Cancel"
+                    okButtonProps={{ danger: true }}
+                    onConfirm={() => {
+                      toDeleteAddress(record.id);
+                    }}
+                  >
+                    <Button
+                      type="text"
+                      danger
+                      icon={<DeleteOutlined />}
+                      aria-label="Delete customer"
+                    />
+                  </Popconfirm>
+                ) : null}
+
               </Space>
             ),
           },
