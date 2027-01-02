@@ -112,6 +112,7 @@ export default function ListingCustomer({ link, customer }) {
 }
 
 ListingCustomer.propTypes = {
+
   link: PropTypes.string,
   customer: PropTypes.arrayOf(
     PropTypes.shape({

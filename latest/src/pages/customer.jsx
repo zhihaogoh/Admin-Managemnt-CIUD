@@ -59,9 +59,9 @@ export default function Customer() {
           {
             name: "Add Customer / User",
             icon: FileAddFilled,
-            link: "/customer_profile",
+            link: "/add_user",
             onClick: () => {
-              navigate("/customer_profile");
+              navigate("/add_user");
             }
           },
         ]}
@@ -135,7 +135,7 @@ export default function Customer() {
               },
             ]}
           />
-          <ListingCustomer customer={user}  />
+          <ListingCustomer customer={user} link={"update_user"} />
         </>
       ) : null}
     </>

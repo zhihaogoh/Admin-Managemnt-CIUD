@@ -6,11 +6,11 @@ import FormGroup from "../components/form_group/form_group";
 import { FaMapLocationDot } from "react-icons/fa6";
 import ButtonSubmit from "../components/button_group/button_submit";
 import { Form } from "antd";
-export default function CustomerProfile() {
+export default function AddUser() {
     return (
         <>
-            <BreadCrumb items={[{ name: "Dashboard", path: "/" }, { name: "Customer", path: "/customer" }, { name: "Customer Profile" }]} />
-            <Title title={"Customer Profile & Account Setup"} />
+            <BreadCrumb items={[{ name: "Dashboard", path: "/" }, { name: "Customer", path: "/customer" }, { name: "Add User" }]} />
+            <Title title={"Add User"} />
             <Subtitle
                 status={false}
                 detail={
@@ -76,11 +76,19 @@ export default function CustomerProfile() {
                             input: true
                         }
                     ]}
+                    formCol1={[
+                        {
+                            label: "Temporary Password",
+                            name: "password",
+                            rules: [{ required: true, whitespace: true, message: "Please select your temporaty password" }],
+                            password: true
+                        },
+                    ]}
                 />
                 <FormGroup
 
                     icon={<FaMapLocationDot />}
-                    title={"Customer Profile"}
+                    title={"Add User Address"}
                     subtitle={"Configure personal identification, billing tier, contact addresses, credit limits, and system access permissions."}
                     formCol2={[
                         {

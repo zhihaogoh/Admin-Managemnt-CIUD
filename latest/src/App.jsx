@@ -3,7 +3,6 @@ import AdminLayout from "./layout/layout";
 import Dashboard from "./pages/dashbosrd";
 import Product from "./pages/product";
 import Customer from "./pages/customer";
-import CustomerProfile from "./pages/customer_profile";
 import NewProduct from "./pages/new_product";
 import OrderRecord from "./pages/order_record";
 import Profile from "./pages/profile";
@@ -13,6 +12,8 @@ import AdminForm from "./pages/admin_form";
 import Login from "./pages/login";
 import ProtectedRoute from "./service/protected_route/ProtectedRoute";
 import UpdateAdminForm from "./pages/update_admin_form";
+import AddUser from "./pages/add_user";
+import UpdateUser from "./pages/update_user";
 // import Login from "./pages/login";
 
 function App() {
@@ -39,8 +40,8 @@ function App() {
               element: <Customer />
             },
             {
-              path: "/customer_profile",
-              element: <CustomerProfile />
+              path: "/add_user",
+              element: <AddUser />
             },
             {
               path: "/new_product",
@@ -69,8 +70,11 @@ function App() {
             {
               path: "/update_admin_form/:Admin_id",
               element: <UpdateAdminForm />
+            },
+            {
+              path: "/update_user/:id",
+              element: <UpdateUser />
             }
-
           ],
         }
       ]

@@ -177,3 +177,16 @@ export const updateAdmin = async ({
     throw error;
   }
 }
+
+export const getUserId = async (id) => {
+  try {
+    const response = await apiGet(`/users/${encodeURIComponent(id)}`);
+    console.log("Get user by ID successful:", response);
+    return response.user;
+  } catch (error) {
+    if (error.status === 401) {
+      setAccessToken(null);
+    }
+    throw error;
+  }
+};

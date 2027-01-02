@@ -39,7 +39,7 @@ export default function Sidebar({ collapsed }) {
       label: "Customer",
       children: [
         { key: 'customer', label: 'List customer' },
-        { key: 'customer_profile', label: 'Add customer' },
+        { key: 'add_user', label: 'Add customer' },
       ],
     },
     {
